@@ -1,0 +1,16 @@
+# 로컬에서 만든 PDF·원본 이미지 (배포·저장소에는 필요 없음)
+output/
+assets/raw/
+node_modules/
+*.log
+_t.html
+.DS_Store
+Thumbs.db
+
+# wrangler files
+.wrangler
+.wrangler/
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example

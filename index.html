@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>티니핑 워크북</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Control Sidebar (Hidden automatically on Print / PDF) -->
+    <aside class="control-sidebar" aria-label="학습지 설정">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-icon" id="brand-main-icon"></div>
+        <div class="sidebar-brand-title">티니핑 워크북</div>
+        <button type="button" class="panel-toggle" id="hide-left" aria-label="왼쪽 메뉴 닫기" title="왼쪽 메뉴 닫기"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9.5 4l-4 4 4 4M13 4v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+
+      <div class="side-tabs" role="tablist" aria-label="설정 묶음">
+        <button type="button" class="side-tab active" role="tab" id="tab-basic" aria-controls="panel-basic" aria-selected="true" data-tab="basic">기본</button>
+        <button type="button" class="side-tab" role="tab" id="tab-book" aria-controls="panel-book" aria-selected="false" data-tab="book">구성 <span class="tab-count" id="tab-book-count"></span></button>
+        <button type="button" class="side-tab" role="tab" id="tab-study" aria-controls="panel-study" aria-selected="false" data-tab="study">공부 방법</button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <!-- 기본: 아이와 인쇄 -->
+        <section class="side-panel" id="panel-basic" role="tabpanel" aria-labelledby="tab-basic">
+          <div class="control-group">
+            <label class="control-label" for="input-name">아이 이름</label>
+            <input id="input-name" class="control-input" type="text" value="" maxlength="8" placeholder="비워 두면 '나의 티니핑'" />
+          </div>
+          <div class="control-group">
+            <label class="control-label" for="main-char">단짝 티니핑</label>
+            <select id="main-char" class="control-select" aria-describedby="hint-main"></select>
+            <p class="control-hint" id="hint-main">표지·머리말·칭찬판·미로의 주인공 (인기 15명)</p>
+          </div>
+          <div class="control-group">
+            <span class="control-label" id="lbl-level">따라 쓰기 안내선</span>
+            <div class="segmented tri" id="mode-level" role="group" aria-labelledby="lbl-level">
+              <button type="button" class="seg-btn active" data-val="1">1단계 입문</button>
+              <button type="button" class="seg-btn" data-val="2">2단계 연습</button>
+              <button type="button" class="seg-btn" data-val="3">3단계 도전</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label" id="lbl-color">인쇄 색</span>
+            <div class="segmented" id="mode-color" role="group" aria-labelledby="lbl-color">
+              <button type="button" class="seg-btn active" data-val="color">컬러 인쇄</button>
+              <button type="button" class="seg-btn" data-val="bw">흑백 색칠본</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label" id="lbl-ans">연산·규칙 정답 칸</span>
+            <div class="segmented" id="mode-answers" role="group" aria-labelledby="lbl-ans">
+              <button type="button" class="seg-btn active" data-val="blank">빈칸</button>
+              <button type="button" class="seg-btn" data-val="trace">정답 따라 쓰기</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 구성: 무엇을 몇 장 -->
+        <section class="side-panel" id="panel-book" role="tabpanel" aria-labelledby="tab-book" hidden>
+          <div class="segmented" id="mode-view" role="group" aria-label="만들 방식">
+            <button type="button" class="seg-btn active" data-val="workbook">워크북 전체</button>
+            <button type="button" class="seg-btn" data-val="custom">맞춤 1장</button>
+          </div>
+
+          <div class="module-panel" id="workbook-panel">
+            <div class="panel-heading-row">
+              <div class="panel-heading">유형별 장 수</div>
+              <span class="page-count" id="wb-page-count" aria-live="polite"></span>
+            </div>
+            <p class="control-hint">'기본' 칩을 누르면 그 유형만 단계를 따로 정해요.</p>
+            <ol class="page-picker" id="wb-page-list"></ol>
+            <div class="page-picker-actions">
+              <button type="button" class="mini-btn" id="wb-pages-all">모두 최대로</button>
+              <button type="button" class="mini-btn" id="wb-pages-reset">기본 구성으로</button>
+            </div>
+
+            <details class="fold" id="fold-problems">
+              <summary>문제 고르기 <span class="fold-sub">꾸미기 · 규칙 · 연산 · 낱말</span></summary>
+              <div class="fold-body">
+                <div class="control-group">
+                  <label class="control-label" for="wb-decor-char">꾸미기 첫 번째 티니핑</label>
+                  <select id="wb-decor-char" class="control-select"></select>
+                </div>
+                <div class="control-group">
+                  <label class="control-label" for="wb-pattern-mode">규칙 찾기 문제</label>
+                  <select id="wb-pattern-mode" class="control-select">
+                    <option value="fixed">정해 둔 문제부터 (티니핑+숫자)</option>
+                    <option value="char">모두 새로 뽑기 · 티니핑 친구 규칙</option>
+                    <option value="new10">모두 새로 뽑기 · 숫자 1~10</option>
+                    <option value="new20">모두 새로 뽑기 · 숫자 1~20</option>
+                  </select>
+                </div>
+                <div class="control-group">
+                  <label class="control-label" for="wb-math">연산 문제</label>
+                  <select id="wb-math" class="control-select">
+                    <option value="fixed">기본 문제 그대로</option>
+                    <option value="10">새로 뽑기 · 1~10</option>
+                    <option value="20">새로 뽑기 · 1~20</option>
+                    <option value="2digit">새로 뽑기 · 두 자릿수·구구단</option>
+                    <option value="3digit">새로 뽑기 · 세 자릿수</option>
+                  </select>
+                </div>
+                <div class="control-group">
+                  <label class="control-label" for="wb-tp-names">티니핑 이름 묶음</label>
+                  <select id="wb-tp-names" class="control-select">
+                    <option value="tp-group-1">1묶음 (하츄핑~방글핑)</option>
+                    <option value="tp-group-2">2묶음 (믿어핑~샤샤핑)</option>
+                    <option value="tp-group-3">3묶음 (포실핑~빤짝핑)</option>
+                  </select>
+                </div>
+                <div class="control-group">
+                  <label class="control-label" for="wb-hangul-words">한글 낱말</label>
+                  <textarea id="wb-hangul-words" class="control-textarea" aria-describedby="hint-words" placeholder="비워 두면 하트·왕관·리본·보석·별빛&#10;예: 하츄핑, 빛나핑, 아빠, 엄마, 하트"></textarea>
+                  <p class="control-hint word-count" id="hint-hangul-count" aria-live="polite"></p>
+                </div>
+                <div class="control-group">
+                  <label class="control-label" for="wb-english-words">영어 단어</label>
+                  <textarea id="wb-english-words" class="control-textarea" aria-describedby="hint-words" placeholder="비워 두면 HEART·PINK·STAR&#10;예: HEART, PINK, STAR, LOVE, ROMI"></textarea>
+                  <p class="control-hint word-count" id="hint-english-count" aria-live="polite"></p>
+                </div>
+                <p class="control-hint" id="hint-words">쉼표나 줄바꿈으로 나눠요. 5개마다 한 장, 한글은 4글자까지.</p>
+              </div>
+            </details>
+          </div>
+
+          <div class="module-panel" id="custom-panel" style="display: none;">
+            <div class="control-group">
+              <label class="control-label" for="select-module">놀이 주제 고르기</label>
+              <select id="select-module" class="control-select">
+                <option value="line">① 손 풀기 · 선 긋기</option>
+                <option value="maze">① 손 풀기 · 티니핑 미로 찾기</option>
+                <option value="decor">② 꾸미기 · 티니핑 꾸미기와 소품 그리기</option>
+                <option value="shape">② 도형 · 마법 도형 크게 따라 그리기</option>
+                <option value="match">② 짝짓기 · 티니핑 짝짓기 놀이</option>
+                <option value="pattern">② 규칙 · 티니핑·숫자 규칙 찾기</option>
+                <option value="number">③ 숫자·연산 · 0~20 따라 쓰기</option>
+                <option value="math">③ 숫자·연산 · 티니핑 하트 연산 놀이</option>
+                <option value="hangul">④ 한글 · 티니핑 이름·낱말 따라 쓰기</option>
+                <option value="english">⑤ 영어 · 알파벳·영어 단어 따라 쓰기</option>
+              </select>
+            </div>
+
+            <!-- Dynamic sub-options container -->
+            <div id="module-sub-options"></div>
+          </div>
+        </section>
+
+        <!-- 공부 방법: 워크북 전체에서만 -->
+        <section class="side-panel" id="panel-study" role="tabpanel" aria-labelledby="tab-study" hidden>
+          <p class="study-off" id="study-off" hidden>공부 방법은 '워크북 전체'에서 써요.</p>
+          <div class="control-group">
+            <span class="control-label">회차</span>
+            <div class="round-row">
+              <button type="button" class="mini-btn" id="round-prev" aria-label="이전 회차">이전</button>
+              <output class="round-num" id="round-num" aria-live="polite">1회차</output>
+              <button type="button" class="mini-btn" id="round-next">다음 회차</button>
+            </div>
+            <p class="control-hint" id="round-hint">다음 회차는 지난번 다음 문제부터 나와요.</p>
+          </div>
+          <div class="control-group">
+            <span class="control-label" id="lbl-week">주간 세트</span>
+            <div class="segmented tri" id="wb-week" role="group" aria-labelledby="lbl-week">
+              <button type="button" class="seg-btn active" data-val="0">한 묶음</button>
+              <button type="button" class="seg-btn" data-val="5">5일</button>
+              <button type="button" class="seg-btn" data-val="7">7일</button>
+            </div>
+            <p class="control-hint">요일마다 나눠 머리말에 '월요일 1/3'처럼 붙여요.</p>
+          </div>
+          <div class="check-list">
+            <label class="check-row"><input type="checkbox" id="wb-progressive" /> <span>점점 어려워지기<small>뒤로 갈수록 3단계까지</small></span></label>
+            <label class="check-row"><input type="checkbox" id="wb-answer-key" /> <span>부모님용 정답지<small>맨 뒤에 짝짓기·규칙·연산 답</small></span></label>
+          </div>
+        </section>
+      </div>
+
+      <div class="sidebar-actions">
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="btn-shuffle">새 문제 뽑기</button>
+          <button type="button" class="btn btn-primary" id="btn-print">인쇄 · PDF 저장</button>
+        </div>
+        <p class="print-note">A4, 여백 <strong>없음</strong>, <strong>배경 그래픽</strong> 켜기로 인쇄해요.</p>
+        <p class="usage-note">개인·가정 용도로 만든 학습지예요. 무단으로 배포하지 말아 주세요.</p>
+      </div>
+    </aside>
+
+    <!-- Live A4 Preview Stage -->
+    <main class="preview-stage">
+      <button type="button" class="panel-reopen reopen-left" id="show-left" aria-label="왼쪽 메뉴 열기"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6.5 4l4 4-4 4M3 4v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>메뉴</span></button>
+      <button type="button" class="panel-reopen reopen-right" id="show-right" aria-label="오른쪽 단 열기"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9.5 4l-4 4 4 4M13 4v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>모아보기</span></button>
+      <div class="preview-status-bar">
+        <span id="status-summary"><strong>워크북</strong> · 컬러 인쇄 · 1단계 입문</span>
+        <span>A4 세로 (210 × 297 mm)</span>
+      </div>
+      <nav class="page-nav" id="page-nav" aria-label="장 바로 가기"></nav>
+      <div id="pages-root"></div>
+    </main>
+
+    <!-- 오른쪽 단: 저장한 구성 · 모아보기 -->
+    <aside class="right-rail" aria-label="저장한 구성과 모아보기">
+      <section class="rail-section" aria-labelledby="rail-presets">
+        <div class="rail-heading-row">
+          <h2 class="rail-heading" id="rail-presets">저장한 구성</h2>
+          <button type="button" class="panel-toggle" id="hide-right" aria-label="오른쪽 단 닫기" title="오른쪽 단 닫기"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6.5 4l4 4-4 4M3 4v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="control-group preset-box">
+          <div class="preset-row">
+            <select id="preset-select" class="control-select"></select>
+            <button type="button" class="mini-btn" id="preset-load">불러오기</button>
+          </div>
+          <div class="preset-row">
+            <input id="preset-name" class="control-input" type="text" maxlength="20" placeholder="예: 평일 10장" />
+            <button type="button" class="mini-btn" id="preset-save">지금 구성 저장</button>
+          </div>
+          <div class="preset-row preset-row-end">
+            <button type="button" class="link-btn" id="preset-delete">고른 구성 지우기</button>
+            <button type="button" class="link-btn" id="settings-reset">설정 모두 처음으로</button>
+          </div>
+          <p class="control-hint" id="preset-msg" aria-live="polite">설정은 바꿀 때마다 저절로 기억돼요.</p>
+        </div>
+      </section>
+      <section class="rail-section rail-thumbs-section" aria-labelledby="rail-thumbs">
+        <div class="rail-heading-row">
+          <h2 class="rail-heading" id="rail-thumbs">모아보기</h2>
+          <span class="rail-count" id="thumb-count"></span>
+        </div>
+        <div class="thumb-grid" id="thumb-grid"></div>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Classic defer scripts so double-clicking index.html over file:// works 100% offline with zero CORS issues -->
+  <script defer src="js/characters-data.js"></script>
+  <script defer src="js/characters.js"></script>
+  <script defer src="js/strokes.js"></script>
+  <script defer src="js/modules.js"></script>
+  <script defer src="js/workbook.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

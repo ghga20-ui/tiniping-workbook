@@ -1,0 +1,11 @@
+.git
+.gitignore
+.assetsignore
+.wrangler
+node_modules
+output
+scripts
+README.md
+CODEX_ASSETS_BRIEF.md
+AGENTS.md
+wrangler.jsonc
